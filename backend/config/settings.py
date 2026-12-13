@@ -127,3 +127,10 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
 }
+
+AUTH_USER_MODEL = 'users.User'
+
+# Email & Frontend URL (Ready for local console testing + Render/Netlify deployment)
+EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'noreply@atelierstore.com')
+FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:5173')
