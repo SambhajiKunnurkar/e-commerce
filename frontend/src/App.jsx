@@ -3,6 +3,9 @@ import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import { StoreProvider } from './context/StoreContext';
 import MainLayout from './layouts/MainLayout';
+import HomePage from './pages/HomePage';
+import ProductsPage from './pages/ProductsPage';
+import ProductDetailsPage from './pages/ProductDetailsPage';
 
 export default function App() {
   return (
@@ -23,15 +26,9 @@ export default function App() {
           />
           <MainLayout>
             <Routes>
-              <Route
-                path="*"
-                element={
-                  <div className="max-w-7xl mx-auto px-6 py-24 text-center">
-                    <h1 className="font-editorial text-5xl font-bold mb-4">KANSO Design System Ready</h1>
-                    <p className="text-sm text-[#141311]/70">Layout, Navigation, Cart Drawer, and JWT Context initialized.</p>
-                  </div>
-                }
-              />
+              <Route path="/" element={<HomePage />} />
+              <Route path="/products" element={<ProductsPage />} />
+              <Route path="/products/:slug" element={<ProductDetailsPage />} />
             </Routes>
           </MainLayout>
         </StoreProvider>
