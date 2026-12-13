@@ -21,6 +21,8 @@ urlpatterns = [
     path('api/products/', include('apps.products.urls')),
     path('api/cart/', include('apps.cart.urls')),
     path('api/wishlist/', include('apps.wishlist.urls')),
+    path('api/orders/', include('apps.orders.urls')),
+    path('api/payments/', include('apps.payments.urls')),
 
     # Swagger API Documentation
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),

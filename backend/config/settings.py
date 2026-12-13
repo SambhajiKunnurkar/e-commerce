@@ -140,3 +140,7 @@ AUTH_USER_MODEL = 'users.User'
 EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
 DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'noreply@atelierstore.com')
 FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:5173')
+
+# Payment Gateway Configuration (Automatically runs in Demo Sandbox if set to 'demo')
+RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID', 'demo')
+RAZORPAY_KEY_SECRET = os.getenv('RAZORPAY_KEY_SECRET', 'demo_secret')
