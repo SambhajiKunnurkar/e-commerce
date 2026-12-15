@@ -14,8 +14,10 @@ class OrderItemSerializer(serializers.ModelSerializer):
     def get_product_image(self, obj):
         if obj.product and obj.product.images.exists():
             primary = obj.product.images.filter(is_primary=True).first() or obj.product.images.first()
-            request = self.context.get('request')
-            return request.build_absolute_uri(primary.image.url) if request else primary.image.url
+            if primary.image:
+                request = self.context.get('request')
+                return request.build_absolute_uri(primary.image.url) if request else primary.image.url
+            return primary.image_url
         return None
 
 
